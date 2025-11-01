@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JS Quiz Game</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(135deg, #4f8cff 0%, #38d39f 100%);
+      font-family: 'Roboto', sans-serif;
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .app-container {
+      background: #fff;
+      padding: 2.5rem 3rem;
+      border-radius: 2rem;
+      box-shadow: 0 8px 40px rgba(79,140,255,0.16);
+      min-width: 340px;
+      max-width: 350px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    #start-screen, #quiz-screen, #end-screen {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: opacity 0.3s;
+    }
+    .hidden {
+      display: none;
+      opacity: 0;
+    }
+    h1, h2 {
+      margin: 0.7rem 0 1rem 0;
+      color: #044b67;
+    }
+    #scoreboard {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+      font-weight: 700;
+    }
+    #scoreboard p {
+      margin: 0;
+      color: #38d39f;
+      font-size: 1rem;
+    }
+    #quiz-area {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    #question-text {
+      color: #314c81;
+      font-size: 1.18rem;
+      font-weight: 500;
+      text-align: center;
+      margin-bottom: 1.3rem;
+      min-height: 48px;
+    }
+    #answer-input {
+      padding: 0.5rem 1rem;
+      font-size: 1rem;
+      border: 1px solid #4f8cff;
+      border-radius: 0.8rem;
+      outline: none;
+      margin-bottom: 1rem;
+      width: 100%;
+      box-sizing: border-box;
+      transition: border-color 0.2s;
+    }
+    #answer-input:focus {
+      border-color: #38d39f;
+    }
+    #submit-button, #start-button, #play-again-button {
+      padding: 0.6rem 1.5rem;
+      font-size: 1rem;
+      font-weight: bold;
+      border: none;
+      border-radius: 0.8rem;
+      background: linear-gradient(90deg, #4f8cff 40%, #38d39f 100%);
+      color: #fff;
+      cursor: pointer;
+      box-shadow: 0 2px 10px rgba(79,140,255,0.12);
+      margin-bottom: 0.9rem;
+      margin-top: 0.2rem;
+      transition: background 0.2s, box-shadow 0.2s;
+    }
+    #submit-button:hover, #start-button:hover, #play-again-button:hover {
+      background: linear-gradient(90deg, #38d39f 0%, #4f8cff 100%);
+      box-shadow: 0 4px 20px rgba(56,211,159,0.12);
+    }
+    #feedback-text {
+      min-height: 24px;
+      font-size: 1rem;
+      font-weight: 500;
+      color: #fb5353;
+      text-align: center;
+      margin-top: 0.2rem;
+    }
+    #end-screen p {
+      color: #314c81;
+      font-size: 1.07rem;
+      font-weight: 500;
+      margin: 0.4rem 0;
+    }
+    @media (max-width: 530px) {
+      .app-container {
+        padding: 1.2rem 0.4rem;
+        min-width: unset;
+        max-width: unset;
+        width: 92vw;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+
+    <div id="start-screen">
+      <h1>Welcome to the Quiz!</h1>
+      <p>Press the button to start the game.</p>
+      <button id="start-button">Start Game</button>
+    </div>
+
+    <div id="quiz-screen" class="hidden">
+      <div id="scoreboard">
+        <p>Score: <span id="score-value">0</span></p>
+        <p>Losses: <span id="losses-value">0</span></p>
+      </div>
+      <div id="quiz-area">
+        <h2 id="question-text">Question will appear here...</h2>
+        <input type="text" id="answer-input" placeholder="Type your answer...">
+        <button id="submit-button">Submit</button>
+        <p id="feedback-text"></p>
+      </div>
+    </div>
+
+    <div id="end-screen" class="hidden">
+      <h1>Game Over!</h1>
+      <p>Your Final Score: <span id="final-score">0</span></p>
+      <p>Total Losses: <span id="final-losses">0</span></p>
+      <button id="play-again-button">Play Again</button>
+    </div>
+
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
